@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Canvas — Draw with Your Hands ✋🎨</title>
+  <meta name="description" content="Draw in the air using hand gestures! Real-time hand tracking powered by MediaPipe lets you paint on screen with just your finger." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Landing/Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <div class="splash-icon">✋🎨</div>
+      <h1>Air Canvas</h1>
+      <p class="splash-subtitle">Draw in the air with your hands</p>
+      <div class="splash-instructions">
+        <div class="instruction-card">
+          <span class="instruction-icon">☝️</span>
+          <span>Point index finger to <strong>draw</strong></span>
+        </div>
+        <div class="instruction-card">
+          <span class="instruction-icon">✌️</span>
+          <span>Raise two fingers to <strong>move</strong> (no drawing)</span>
+        </div>
+        <div class="instruction-card">
+          <span class="instruction-icon">✊</span>
+          <span>Make a fist to <strong>pause</strong></span>
+        </div>
+      </div>
+      <button id="start-btn">
+        <span class="btn-icon">📷</span>
+        Start Camera
+      </button>
+      <p class="splash-note">Requires camera access · Works best in good lighting</p>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="hidden">
+    <!-- Canvas Area -->
+    <div id="canvas-container">
+      <video id="camera-feed" autoplay playsinline></video>
+      <canvas id="drawing-canvas"></canvas>
+      <canvas id="cursor-canvas"></canvas>
+
+      <!-- Hand status indicator -->
+      <div id="hand-status">
+        <div class="status-dot"></div>
+        <span id="status-text">Detecting hand...</span>
+      </div>
+
+      <!-- Gesture indicator -->
+      <div id="gesture-indicator" class="hidden">
+        <span id="gesture-icon">☝️</span>
+        <span id="gesture-label">Drawing</span>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div id="toolbar">
+      <div class="toolbar-section">
+        <label class="toolbar-label">Colors</label>
+        <div id="color-palette">
+          <button class="color-btn active" data-color="#FF3B6F" style="--clr:#FF3B6F" title="Pink"></button>
+          <button class="color-btn" data-color="#FF9500" style="--clr:#FF9500" title="Orange"></button>
+          <button class="color-btn" data-color="#FFD60A" style="--clr:#FFD60A" title="Yellow"></button>
+          <button class="color-btn" data-color="#30D158" style="--clr:#30D158" title="Green"></button>
+          <button class="color-btn" data-color="#0A84FF" style="--clr:#0A84FF" title="Blue"></button>
+          <button class="color-btn" data-color="#BF5AF2" style="--clr:#BF5AF2" title="Purple"></button>
+          <button class="color-btn" data-color="#FFFFFF" style="--clr:#FFFFFF" title="White"></button>
+          <button class="color-btn rainbow" data-color="rainbow" title="Rainbow">🌈</button>
+        </div>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="toolbar-section">
+        <label class="toolbar-label">Brush: <span id="brush-size-label">6</span>px</label>
+        <input type="range" id="brush-size" min="2" max="30" value="6" />
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="toolbar-section">
+        <label class="toolbar-label">Glow</label>
+        <div class="toggle-group">
+          <button id="glow-toggle" class="toggle-btn active" title="Toggle glow effect">✨</button>
+        </div>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="toolbar-section">
+        <label class="toolbar-label">Tools</label>
+        <div class="tool-group">
+          <button id="eraser-btn" class="tool-btn" title="Eraser">🧽</button>
+          <button id="undo-btn" class="tool-btn" title="Undo">↩️</button>
+          <button id="clear-btn" class="tool-btn" title="Clear All">🗑️</button>
+          <button id="save-btn" class="tool-btn" title="Save Drawing">💾</button>
+        </div>
+      </div>
+
+      <div class="toolbar-divider"></div>
+
+      <div class="toolbar-section">
+        <label class="toolbar-label">Camera</label>
+        <div class="tool-group">
+          <button id="mirror-btn" class="tool-btn active" title="Mirror Camera">🪞</button>
+          <button id="hide-camera-btn" class="tool-btn" title="Hide Camera Feed">👁️</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="hidden">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <p>Loading hand tracking model...</p>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container"></div>
+
+  <!-- MediaPipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1675466124/drawing_utils.min.js" crossorigin="anonymous"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
